@@ -39,6 +39,7 @@ rss_cache_search:
   context:
   - update_rss_cache
 final_intelligence_synthesis_report:
+  output_file: reports/intel_report.md
   description: "**ADAPTIVE INTELLIGENCE FUSION** - Synthesize cybersecurity intelligence
     about '{query_topic}' based on user preferences. Include RSS data analysis ONLY
     if {use_rss_cache} is enabled. Combine available sources: news analysis, threat

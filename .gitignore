@@ -23,6 +23,9 @@ ENV/
 *.db
 logs/
 
+# Reports (contain sensitive intel)
+reports/*.md
+
 # Distribution
 dist/
 build/
