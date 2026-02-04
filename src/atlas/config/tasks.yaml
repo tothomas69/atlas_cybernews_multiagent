@@ -1,0 +1,72 @@
+---
+smart_cybersecurity_news_analysis:
+  description: "**TESTING MODE - DIRECT LIVE SEARCH**: Skip cache checks and perform
+    immediate live web search for recent cybersecurity news about {query_topic}. Search
+    for breaking news, recent developments, and current threats. Limit to top 3 results
+    for speed but prioritize the most recent and relevant articles."
+  expected_output: "Top 3 cybersecurity news articles about {query_topic} from live
+    sources \U0001F534. Format: title, source, date, key points, and relevance to
+    {query_topic}. Fast response prioritized over comprehensive analysis."
+  agent: cybersecurity_news_analyst
+update_rss_cache:
+  description: "**RSS CACHE MANAGEMENT** - Actively update and maintain the local
+    RSS cache for cybersecurity feeds. Collect fresh articles about {query_topic}
+    from major cybersecurity RSS sources. Store structured data with 60-day retention
+    policy. Focus on sources like KrebsOnSecurity, DarkReading, SecurityWeek, and
+    other reputable security publications."
+  expected_output: Confirmation of RSS cache update for {query_topic} with summary
+    of new articles cached, feed sources processed, and total cache size. Report any
+    feed access issues or cache maintenance activities.
+  agent: rss_cache_manager
+gather_threat_intelligence_data:
+  description: Quick threat intelligence search for '{query_topic}'. Focus on the
+    most critical and recent threats only - top 2 vulnerabilities or threats. Prioritize
+    speed over comprehensiveness.
+  expected_output: Top 2 threat intelligence findings for '{query_topic}' including
+    any critical vulnerabilities or active threats. Concise format for fast processing.
+  agent: threat_intelligence_analyst
+  context:
+  - update_rss_cache
+rss_cache_search:
+  description: "**CONDITIONAL RSS SEARCH** - Only execute if RSS is enabled via {use_rss_cache}.
+    Search local RSS cache for cybersecurity content related to '{query_topic}'. If
+    RSS is disabled, skip this step completely. When enabled, perform fast keyword
+    matching and relevance scoring from cached feeds."
+  expected_output: 'RSS feed analysis for ''{query_topic}'' including cached articles,
+    headlines, and relevance scores. If RSS is disabled, return message: ''RSS search
+    skipped per user preference''.'
+  agent: local_cache_search_agent
+  context:
+  - update_rss_cache
+final_intelligence_synthesis_report:
+  description: "**ADAPTIVE INTELLIGENCE FUSION** - Synthesize cybersecurity intelligence
+    about '{query_topic}' based on user preferences. Include RSS data analysis ONLY
+    if {use_rss_cache} is enabled. Combine available sources: news analysis, threat
+    intelligence, and optionally RSS cache data. Generate comprehensive report adapted
+    to selected data sources."
+  expected_output: "**ADAPTIVE INTELLIGENCE SYNTHESIS REPORT** about '{query_topic}'
+    in professional markdown format:\n\n## \U0001F3AF Executive Summary\n- Direct
+    answer to user query about '{query_topic}'\n- **Data Sources Used**: News: ✅ |
+    Threat Intel: ✅ | RSS Cache: {use_rss_cache}\n- **Risk Assessment**: Critical/High/Medium/Low
+    \n- Top 3 key security findings with impact analysis\n\n## \U0001F4CA Multi-Source
+    Intelligence Analysis\n- **News Intelligence**: Latest developments and industry
+    impact\n- **Threat Intelligence**: Active threats, vulnerabilities, attack patterns\n-
+    **RSS Cache Intelligence**: (Only if enabled) Historical trends and cached articles
+    \ \n- **Correlation Analysis**: Cross-source pattern identification\n\n## \U0001F6E1️
+    Threat Landscape Assessment\n- Current threat severity for '{query_topic}'\n-
+    Active exploitation campaigns \n- Geographic and sector-specific risks\n- MITRE
+    ATT&CK framework mapping (when applicable)\n\n## \U0001F50D Technical Intelligence
+    Summary  \n- CVE details and CVSS scores (if applicable)\n- Indicators of Compromise
+    (IOCs)\n- Attack vector analysis\n- Defensive gap analysis\n\n## \U0001F4CB Strategic
+    Recommendations\n1. **Immediate Actions** (0-24 hours)\n2. **Short-term Mitigation**
+    (1-7 days) \n3. **Long-term Strategy** (30+ days)\n4. **Monitoring & Detection**
+    improvements\n5. **Stakeholder Communications** requirements\n\n## \U0001F4DA
+    Intelligence Sources & Confidence Assessment\n- Primary sources with publication
+    dates and confidence levels\n- Source reliability assessment \n- Data source configuration
+    used\n- Intelligence gaps identified\n\nThis report represents the definitive
+    intelligence product configured per user preferences."
+  agent: intelligence_report_synthesizer
+  context:
+  - smart_cybersecurity_news_analysis
+  - gather_threat_intelligence_data
+  - rss_cache_search
