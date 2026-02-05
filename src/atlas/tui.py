@@ -433,8 +433,9 @@ def main():
 
     _init_session_state()
 
-    # Always sync shared state so progress updates are visible
-    _sync_from_shared()
+    # Sync shared state from background thread into session_state
+    if _shared_get("running") or _shared_get("crew_done"):
+        _sync_from_shared()
 
     # ---- Sidebar ----
     with st.sidebar:
@@ -494,6 +495,8 @@ def main():
         if st.session_state.running:
             elapsed = _format_elapsed()
             st.info(f"Analysis in progress... ({elapsed})")
+        elif st.session_state.crew_error:
+            st.error(f"Failed: {st.session_state.crew_error}")
 
     # ---- Main area tabs ----
     tab_dashboard, tab_report, tab_feeds = st.tabs([
