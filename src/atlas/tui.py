@@ -141,6 +141,19 @@ def _sync_from_shared():
 # Crew execution (runs in a background thread)
 # ---------------------------------------------------------------------------
 
+def _mark_complete():
+    """Mark the run as finished in shared state."""
+    now = datetime.now().strftime("%H:%M:%S")
+    with _shared_lock:
+        for i in range(len(TASK_NAMES)):
+            _shared_state["task_statuses"][i] = "complete"
+            if _shared_state["task_times"][i] is None:
+                _shared_state["task_times"][i] = now
+    _shared_append_log(f"[{now}] Analysis complete. Report saved.")
+    _shared_set("crew_done", True)
+    _shared_set("running", False)
+
+
 def _run_crew(query: str, use_rss: bool):
     """Execute the ATLAS crew in a background thread.
     Only touches _shared_state, never st.session_state.
@@ -228,8 +241,6 @@ def _run_crew(query: str, use_rss: bool):
             except Exception as cb_err:
                 _shared_append_log(f"[step_callback error: {cb_err}]")
 
-        crew_obj.step_callback = _on_step
-
         # Task callback — fires when each task completes
         def _on_task_complete(output):
             try:
@@ -252,25 +263,35 @@ def _run_crew(query: str, use_rss: bool):
             except Exception as cb_err:
                 _shared_append_log(f"[task_callback error: {cb_err}]")
 
+        # --- Wire callbacks directly onto every agent and task ---
+        # Setting on the Crew alone relies on prepare_kickoff() propagation
+        # which can be unreliable. Belt-and-suspenders: set everywhere.
+        crew_obj.step_callback = _on_step
         crew_obj.task_callback = _on_task_complete
+        for agent in crew_obj.agents:
+            agent.step_callback = _on_step
+        for task in crew_obj.tasks:
+            if not task.callback:
+                task.callback = _on_task_complete
+
+        # Use after_kickoff_callbacks for reliable completion detection.
+        # This fires inside kickoff() right after all tasks finish,
+        # even if the code after kickoff() never executes.
+        crew_obj.after_kickoff_callbacks.append(
+            lambda result: (_mark_complete(), result)[1]
+        )
 
         _shared_append_log(
             f"[{datetime.now().strftime('%H:%M:%S')}] Crew initialized, "
             f"starting kickoff..."
         )
 
-        result = crew_obj.kickoff(inputs=inputs)
+        crew_obj.kickoff(inputs=inputs)
 
-        # Mark all tasks complete
-        now = datetime.now().strftime("%H:%M:%S")
-        with _shared_lock:
-            for i in range(len(TASK_NAMES)):
-                _shared_state["task_statuses"][i] = "complete"
-                if _shared_state["task_times"][i] is None:
-                    _shared_state["task_times"][i] = now
-
-        _shared_append_log(f"[{now}] Analysis complete. Report saved.")
-        _shared_set("crew_done", True)
+        # Redundant safety net — mark complete even if the
+        # after_kickoff_callback was somehow skipped.
+        if not _shared_get("crew_done"):
+            _mark_complete()
 
     except Exception as exc:
         now = datetime.now().strftime("%H:%M:%S")
@@ -498,49 +519,59 @@ def main():
         elif st.session_state.crew_error:
             st.error(f"Failed: {st.session_state.crew_error}")
 
-    # ---- Main area tabs ----
-    tab_dashboard, tab_report, tab_feeds = st.tabs([
-        ":material/dashboard: Dashboard",
-        ":material/description: Report",
-        ":material/rss_feed: Feeds",
-    ])
+    # When done, show the report directly instead of the dashboard
+    crew_done = st.session_state.crew_done
+    crew_error = st.session_state.crew_error
 
-    # ---- Dashboard tab ----
-    with tab_dashboard:
-        col_progress, col_log = st.columns([1, 2])
+    if crew_done and not crew_error:
+        # ---- Show report front and centre ----
+        elapsed = _format_elapsed()
+        st.success(f"Analysis complete ({elapsed})")
 
-        with col_progress:
-            st.subheader("Agent Progress", divider="blue")
-            _render_task_progress()
-
-            if st.session_state.crew_done and not st.session_state.crew_error:
-                elapsed = _format_elapsed()
-                st.success(f"Analysis complete ({elapsed})")
-            elif st.session_state.crew_error:
-                st.error(f"Analysis failed: {st.session_state.crew_error}")
-
-        with col_log:
-            st.subheader("Activity Log", divider="blue")
-            log_lines = st.session_state.log_lines
-            log_text = "\n".join(log_lines) if log_lines else "Waiting for analysis..."
-            st.code(log_text, language=None, wrap_lines=True)
-
-    # ---- Report tab ----
-    with tab_report:
-        query_topic = st.session_state.get("query_topic")
-        if query_topic:
-            st.markdown(f"**Query:** {query_topic}")
-            st.divider()
         report_content = _load_latest_report()
         st.markdown(report_content)
 
-    # ---- Feeds tab ----
-    with tab_feeds:
-        feeds = _load_feeds()
-        if feeds:
-            st.dataframe(feeds, width="stretch")
-        else:
-            st.warning("Could not load RSS feeds configuration.")
+    else:
+        # ---- Main area tabs (while running or on error) ----
+        tab_dashboard, tab_report, tab_feeds = st.tabs([
+            ":material/dashboard: Dashboard",
+            ":material/description: Report",
+            ":material/rss_feed: Feeds",
+        ])
+
+        with tab_dashboard:
+            col_progress, col_log = st.columns([1, 2])
+
+            with col_progress:
+                st.subheader("Agent Progress", divider="blue")
+                _render_task_progress()
+
+                if crew_error:
+                    st.error(f"Analysis failed: {crew_error}")
+
+            with col_log:
+                st.subheader("Activity Log", divider="blue")
+                log_lines = st.session_state.log_lines
+                log_text = (
+                    "\n".join(log_lines) if log_lines
+                    else "Waiting for analysis..."
+                )
+                st.code(log_text, language=None, wrap_lines=True)
+
+        with tab_report:
+            query_topic = st.session_state.get("query_topic")
+            if query_topic:
+                st.markdown(f"**Query:** {query_topic}")
+                st.divider()
+            report_content = _load_latest_report()
+            st.markdown(report_content)
+
+        with tab_feeds:
+            feeds = _load_feeds()
+            if feeds:
+                st.dataframe(feeds, width="stretch")
+            else:
+                st.warning("Could not load RSS feeds configuration.")
 
     # ---- Auto-rerun while crew is running, stop when done ----
     if st.session_state.running:
