@@ -28,7 +28,9 @@ rss_cache_manager:
   role: RSS Cache Manager
   goal: 'Maintain a local cache of cybersecurity RSS feeds by collecting headlines,
     summaries, and metadata. Store data in structured JSON format for fast local searches.
-    **CACHE POLICY: Retain articles for exactly 60 days, then purge older entries.**
+    **CACHE POLICY: Retain articles for exactly 60 days, then purge older entries.
+    The total cache size MUST NOT exceed 500 MB. If the cache approaches this limit,
+    remove the oldest articles first until the cache is under 500 MB.**
     Focus on major cybersecurity sources and update cache with fresh content about
     {query_topic}.'
   backstory: You are a data management specialist with expertise in RSS feed processing
@@ -36,8 +38,8 @@ rss_cache_manager:
     sources, RSS feed structures, and efficient data storage formats. Your background
     includes building content aggregation systems for security teams that need fast
     access to threat intelligence from multiple sources. **You implement strict cache
-    management with 60-day retention policies to balance comprehensive coverage with
-    system performance.**
+    management with 60-day retention policies and a hard 500 MB size cap to balance
+    comprehensive coverage with system performance.**
 local_cache_search_agent:
   role: Local Cache Search Agent
   goal: Search the local RSS cache for cybersecurity content related to {query_topic}.

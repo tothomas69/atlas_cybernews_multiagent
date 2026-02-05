@@ -5,8 +5,9 @@ smart_cybersecurity_news_analysis:
     for breaking news, recent developments, and current threats. Limit to top 3 results
     for speed but prioritize the most recent and relevant articles."
   expected_output: "Top 3 cybersecurity news articles about {query_topic} from live
-    sources \U0001F534. Format: title, source, date, key points, and relevance to
-    {query_topic}. Fast response prioritized over comprehensive analysis."
+    sources \U0001F534. Format: title, source name, source URL, date, key points,
+    and relevance to {query_topic}. You MUST include the full URL for each article.
+    Fast response prioritized over comprehensive analysis."
   agent: cybersecurity_news_analyst
 update_rss_cache:
   description: "**RSS CACHE MANAGEMENT** - Actively update and maintain the local
@@ -23,7 +24,8 @@ gather_threat_intelligence_data:
     most critical and recent threats only - top 2 vulnerabilities or threats. Prioritize
     speed over comprehensiveness.
   expected_output: Top 2 threat intelligence findings for '{query_topic}' including
-    any critical vulnerabilities or active threats. Concise format for fast processing.
+    any critical vulnerabilities or active threats. Include the full source URL for
+    each finding. Concise format for fast processing.
   agent: threat_intelligence_analyst
   context:
   - update_rss_cache
@@ -62,8 +64,11 @@ final_intelligence_synthesis_report:
     Recommendations\n1. **Immediate Actions** (0-24 hours)\n2. **Short-term Mitigation**
     (1-7 days) \n3. **Long-term Strategy** (30+ days)\n4. **Monitoring & Detection**
     improvements\n5. **Stakeholder Communications** requirements\n\n## \U0001F4DA
-    Intelligence Sources & Confidence Assessment\n- Primary sources with publication
-    dates and confidence levels\n- Source reliability assessment \n- Data source configuration
+    Intelligence Sources & Confidence Assessment\n- For EACH source, list: name,
+    publication date, confidence level, and a clickable markdown link using the exact
+    format: \U0001F4E8 [Would you like to learn more?](SOURCE_URL) where SOURCE_URL is
+    the full URL of the article or report. Every source MUST have its URL included as
+    a clickable link.\n- Source reliability assessment \n- Data source configuration
     used\n- Intelligence gaps identified\n\nThis report represents the definitive
     intelligence product configured per user preferences."
   agent: intelligence_report_synthesizer

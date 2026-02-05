@@ -17,10 +17,12 @@ def run():
 
 
 def run_tui():
-    """Launch the ATLAS Textual User Interface."""
-    from atlas.tui import AtlasApp
-    app = AtlasApp()
-    app.run()
+    """Launch the ATLAS Streamlit dashboard."""
+    import subprocess
+    from pathlib import Path
+
+    tui_path = Path(__file__).resolve().parent / "tui.py"
+    subprocess.run(["streamlit", "run", str(tui_path)])
 
 
 def train():

@@ -1,0 +1,151 @@
+{
+  "version": "1.0",
+  "last_updated": "2024-12-19",
+  "description": "Atlas Cybersecurity Intelligence RSS Feed Configuration",
+  "feeds": [
+    {
+      "id": "krebs_security",
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/feed/",
+      "category": "general_security",
+      "priority": "high",
+      "active": true,
+      "description": "Brian Krebs - Independent cybersecurity journalist"
+    },
+    {
+      "id": "dark_reading",
+      "name": "Dark Reading",
+      "url": "https://www.darkreading.com/rss.xml",
+      "category": "enterprise_security",
+      "priority": "high",
+      "active": true,
+      "description": "Enterprise cybersecurity news and analysis"
+    },
+    {
+      "id": "security_week",
+      "name": "SecurityWeek",
+      "url": "https://www.securityweek.com/rss.xml",
+      "category": "security_news",
+      "priority": "high",
+      "active": true,
+      "description": "Cybersecurity news for information security professionals"
+    },
+    {
+      "id": "threatpost",
+      "name": "Threatpost",
+      "url": "https://threatpost.com/feed/",
+      "category": "threat_intelligence",
+      "priority": "high",
+      "active": true,
+      "description": "Independent news site dedicated to cybersecurity threats"
+    },
+    {
+      "id": "cisa_alerts",
+      "name": "CISA Cybersecurity Alerts",
+      "url": "https://www.cisa.gov/uscert/ncas/alerts.xml",
+      "category": "government_alerts",
+      "priority": "critical",
+      "active": true,
+      "description": "US-CERT cybersecurity alerts from CISA"
+    },
+    {
+      "id": "sans_newsbites",
+      "name": "SANS NewsBites",
+      "url": "https://www.sans.org/rss-feeds/",
+      "category": "training_news",
+      "priority": "medium",
+      "active": true,
+      "description": "SANS Institute security training and news"
+    },
+    {
+      "id": "microsoft_security",
+      "name": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/security/blog/feed/",
+      "category": "vendor_security",
+      "priority": "high",
+      "active": true,
+      "description": "Microsoft's security blog and threat intelligence"
+    },
+    {
+      "id": "google_security",
+      "name": "Google Security Blog",
+      "url": "https://security.googleblog.com/feeds/posts/default",
+      "category": "vendor_security",
+      "priority": "medium",
+      "active": true,
+      "description": "Google's security research and updates"
+    },
+    {
+      "id": "schneier_security",
+      "name": "Schneier on Security",
+      "url": "https://www.schneier.com/feed/",
+      "category": "analysis_commentary",
+      "priority": "high",
+      "active": true,
+      "description": "Bruce Schneier's security analysis and commentary"
+    },
+    {
+      "id": "ars_technica_security",
+      "name": "Ars Technica - Security",
+      "url": "https://arstechnica.com/security/feed/",
+      "category": "tech_security",
+      "priority": "medium",
+      "active": true,
+      "description": "Ars Technica security news and analysis"
+    },
+    {
+      "id": "bleeping_computer",
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "category": "malware_analysis",
+      "priority": "high",
+      "active": true,
+      "description": "Computer security news and malware analysis"
+    },
+    {
+      "id": "cyberscoop",
+      "name": "CyberScoop",
+      "url": "https://cyberscoop.com/feed/",
+      "category": "cyber_policy",
+      "priority": "medium",
+      "active": true,
+      "description": "Cybersecurity news with focus on policy and government"
+    },
+    {
+      "id": "the_hacker_news",
+      "name": "The Hacker News",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "category": "breaking_news",
+      "priority": "medium",
+      "active": true,
+      "description": "Breaking cybersecurity news and updates"
+    },
+    {
+      "id": "infosec_magazine",
+      "name": "Infosecurity Magazine",
+      "url": "https://www.infosecurity-magazine.com/rss/news/",
+      "category": "industry_news",
+      "priority": "medium",
+      "active": true,
+      "description": "Information security industry news and insights"
+    },
+    {
+      "id": "vulnerability_database",
+      "name": "National Vulnerability Database",
+      "url": "https://nvd.nist.gov/feeds/xml/cve/2.0/nvdcve-2.0-recent.xml",
+      "category": "vulnerabilities",
+      "priority": "critical",
+      "active": true,
+      "description": "NIST National Vulnerability Database recent CVEs"
+    }
+  ],
+  "settings": {
+    "cache_retention_days": 60,
+    "update_frequency_hours": 4,
+    "max_articles_per_feed": 50,
+    "connection_timeout_seconds": 30,
+    "max_cache_size_mb": 500,
+    "default_category": "general_security",
+    "enable_feed_health_monitoring": true
+  }
+}
