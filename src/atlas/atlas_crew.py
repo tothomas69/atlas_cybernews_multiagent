@@ -19,14 +19,14 @@ class AtlasCrew:
         # returns an Agent, and CrewAI would not automatically discover or manage it.
         return Agent(
             config=self.agents_config["cybersecurity_news_analyst"],
-            tools=[SerperDevTool(n_results=3)],
+            tools=[SerperDevTool(n_results=2)],  # Reduced from 3
             reasoning=False,
             max_reasoning_attempts=None,
             inject_date=True,
             allow_delegation=False,
-            max_iter=5,
+            max_iter=3,  # Reduced from 5
             max_rpm=None,
-            max_execution_time=120,
+            max_execution_time=90,  # Reduced from 120
             llm=LLM(
                 model="openai/gpt-4o-mini",
                 temperature=0.7,
@@ -36,14 +36,14 @@ class AtlasCrew:
     def threat_intelligence_analyst(self) -> Agent:
         return Agent(
             config=self.agents_config["threat_intelligence_analyst"],
-            tools=[SerperDevTool(n_results=3)],
+            tools=[SerperDevTool(n_results=2)],  # Reduced from 3
             reasoning=False,
             max_reasoning_attempts=None,
             inject_date=True,
             allow_delegation=False,
-            max_iter=5,
+            max_iter=3,  # Reduced from 5
             max_rpm=None,
-            max_execution_time=120,
+            max_execution_time=90,  # Reduced from 120
             llm=LLM(
                 model="openai/gpt-4o-mini",
                 temperature=0.7,
@@ -59,15 +59,15 @@ class AtlasCrew:
             max_reasoning_attempts=None,
             inject_date=True,
             allow_delegation=False,
-            max_iter=5,
+            max_iter=20,  # Enough iterations to scrape multiple feeds
             max_rpm=None,
-            max_execution_time=120,
+            max_execution_time=300,  # 5 min — scraping many feeds takes time
             llm=LLM(
                 model="openai/gpt-4o-mini",
                 temperature=0.7,
             ),
         )
-    
+
     @agent
     def local_cache_search_agent(self) -> Agent:
         return Agent(
@@ -77,15 +77,15 @@ class AtlasCrew:
             max_reasoning_attempts=None,
             inject_date=True,
             allow_delegation=False,
-            max_iter=10,
+            max_iter=5,  # Reduced from 10
             max_rpm=None,
-            max_execution_time=180,
+            max_execution_time=120,  # Reduced from 180
             llm=LLM(
                 model="openai/gpt-4o-mini",
                 temperature=0.7,
             ),
         )
-    
+
     @agent
     def intelligence_report_synthesizer(self) -> Agent:
         return Agent(
@@ -95,9 +95,9 @@ class AtlasCrew:
             max_reasoning_attempts=None,
             inject_date=True,
             allow_delegation=False,
-            max_iter=15,
+            max_iter=8,  # Reduced from 15
             max_rpm=None,
-            max_execution_time=300,
+            max_execution_time=180,  # Reduced from 300
             llm=LLM(
                 model="openai/gpt-4o-mini",
                 temperature=0.7,

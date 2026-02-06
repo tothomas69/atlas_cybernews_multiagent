@@ -137,6 +137,186 @@
       "priority": "critical",
       "active": true,
       "description": "NIST National Vulnerability Database recent CVEs"
+    },
+    {
+      "id": "uk_ncsc",
+      "name": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+      "category": "government_alerts",
+      "priority": "high",
+      "active": true,
+      "description": "UK NCSC cybersecurity guidance and alerts"
+    },
+    {
+      "id": "sans_isc",
+      "name": "SANS Internet Storm Center",
+      "url": "https://isc.sans.edu/rssfeed_full.xml",
+      "category": "threat_intelligence",
+      "priority": "high",
+      "active": true,
+      "description": "SANS ISC daily threat analysis and handler diaries"
+    },
+    {
+      "id": "wired_security",
+      "name": "Wired Security",
+      "url": "https://www.wired.com/feed/security/rss",
+      "category": "tech_security",
+      "priority": "medium",
+      "active": true,
+      "description": "Wired magazine security coverage"
+    },
+    {
+      "id": "zdnet_security",
+      "name": "ZDNet Security",
+      "url": "https://www.zdnet.com/topic/security/rss.xml",
+      "category": "tech_security",
+      "priority": "medium",
+      "active": true,
+      "description": "ZDNet security news and analysis"
+    },
+    {
+      "id": "cso_online",
+      "name": "CSO Online",
+      "url": "https://www.csoonline.com/feed/",
+      "category": "enterprise_security",
+      "priority": "high",
+      "active": true,
+      "description": "Security news for chief security officers"
+    },
+    {
+      "id": "sc_magazine",
+      "name": "SC Magazine",
+      "url": "https://www.scmagazine.com/feed",
+      "category": "industry_news",
+      "priority": "medium",
+      "active": true,
+      "description": "Cybersecurity news and product reviews"
+    },
+    {
+      "id": "help_net_security",
+      "name": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/feed/",
+      "category": "security_news",
+      "priority": "medium",
+      "active": true,
+      "description": "Daily security news and expert insights"
+    },
+    {
+      "id": "the_record",
+      "name": "The Record by Recorded Future",
+      "url": "https://therecord.media/feed",
+      "category": "threat_intelligence",
+      "priority": "high",
+      "active": true,
+      "description": "Cybersecurity news from Recorded Future"
+    },
+    {
+      "id": "crowdstrike_blog",
+      "name": "CrowdStrike Blog",
+      "url": "https://www.crowdstrike.com/blog/feed/",
+      "category": "vendor_security",
+      "priority": "high",
+      "active": true,
+      "description": "CrowdStrike threat research and intelligence"
+    },
+    {
+      "id": "cisco_talos",
+      "name": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/feeds/posts/default",
+      "category": "threat_intelligence",
+      "priority": "high",
+      "active": true,
+      "description": "Cisco Talos threat intelligence and research"
+    },
+    {
+      "id": "sophos_news",
+      "name": "Sophos News",
+      "url": "https://news.sophos.com/en-us/feed/",
+      "category": "vendor_security",
+      "priority": "medium",
+      "active": true,
+      "description": "Sophos security news and threat research"
+    },
+    {
+      "id": "welivesecurity",
+      "name": "WeLiveSecurity (ESET)",
+      "url": "https://www.welivesecurity.com/en/rss/feed/",
+      "category": "threat_intelligence",
+      "priority": "medium",
+      "active": true,
+      "description": "ESET security research and malware analysis"
+    },
+    {
+      "id": "securelist",
+      "name": "Securelist (Kaspersky)",
+      "url": "https://securelist.com/feed/",
+      "category": "threat_intelligence",
+      "priority": "high",
+      "active": true,
+      "description": "Kaspersky threat research and APT reports"
+    },
+    {
+      "id": "proofpoint_blog",
+      "name": "Proofpoint Blog",
+      "url": "https://www.proofpoint.com/us/blog/rss.xml",
+      "category": "vendor_security",
+      "priority": "medium",
+      "active": true,
+      "description": "Proofpoint threat research and email security"
+    },
+    {
+      "id": "graham_cluley",
+      "name": "Graham Cluley",
+      "url": "https://grahamcluley.com/feed/",
+      "category": "analysis_commentary",
+      "priority": "medium",
+      "active": true,
+      "description": "Security analyst commentary and news"
+    },
+    {
+      "id": "troy_hunt",
+      "name": "Troy Hunt",
+      "url": "https://www.troyhunt.com/rss/",
+      "category": "analysis_commentary",
+      "priority": "high",
+      "active": true,
+      "description": "Have I Been Pwned creator, security researcher"
+    },
+    {
+      "id": "packet_storm",
+      "name": "Packet Storm Security",
+      "url": "https://rss.packetstormsecurity.com/",
+      "category": "vulnerabilities",
+      "priority": "medium",
+      "active": true,
+      "description": "Security tools, exploits, and advisories"
+    },
+    {
+      "id": "exploit_db",
+      "name": "Exploit Database",
+      "url": "https://www.exploit-db.com/rss.xml",
+      "category": "vulnerabilities",
+      "priority": "high",
+      "active": true,
+      "description": "Public exploits and vulnerability database"
+    },
+    {
+      "id": "enisa",
+      "name": "ENISA (EU Agency)",
+      "url": "https://www.enisa.europa.eu/publications/RSS",
+      "category": "government_alerts",
+      "priority": "medium",
+      "active": true,
+      "description": "EU cybersecurity agency publications"
+    },
+    {
+      "id": "paloalto_unit42",
+      "name": "Palo Alto Networks \u2013 Unit 42 (via Research Center RSS)",
+      "url": "https://www.paloaltonetworks.com/blog/rss",
+      "category": "threat_intelligence",
+      "priority": "high",
+      "active": true,
+      "description": "Palo Alto Networks Unit 42 threat research and incident response reports, filtered from the Palo Alto Networks Research Center RSS feed"
     }
   ],
   "settings": {

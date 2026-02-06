@@ -1,8 +1,8 @@
 ---
 smart_cybersecurity_news_analysis:
-  description: "**TESTING MODE - DIRECT LIVE SEARCH**: Skip cache checks and perform
-    immediate live web search for recent cybersecurity news about {query_topic}. Search
-    for breaking news, recent developments, and current threats. Limit to top 3 results
+  description: "**DIRECT LIVE SEARCH**: Perform an immediate cache and live web search 
+    for recent cybersecurity news about {query_topic}. Should be high quality search
+    for breaking news, recent developments, and current threats. Limit to top five results
     for speed but prioritize the most recent and relevant articles."
   expected_output: "Top 3 cybersecurity news articles about {query_topic} from live
     sources \U0001F534. Format: title, source name, source URL, date, key points,
@@ -12,18 +12,20 @@ smart_cybersecurity_news_analysis:
 update_rss_cache:
   description: "**RSS CACHE MANAGEMENT** - Actively update and maintain the local
     RSS cache for cybersecurity feeds. Collect fresh articles about {query_topic}
-    from major cybersecurity RSS sources. Store structured data with 60-day retention
-    policy. Focus on sources like KrebsOnSecurity, DarkReading, SecurityWeek, and
-    other reputable security publications."
+    from the following RSS feed URLs. You MUST scrape each URL listed below using
+    your ScrapeWebsiteTool. Process them one at a time and extract article headlines,
+    summaries, and dates relevant to {query_topic}.\n\n**Feed URLs to scrape:**\n{rss_feed_urls}\n\n
+    Store structured data with 60-day retention policy. If a feed fails to load,
+    note the failure and continue to the next feed."
   expected_output: Confirmation of RSS cache update for {query_topic} with summary
-    of new articles cached, feed sources processed, and total cache size. Report any
-    feed access issues or cache maintenance activities.
+    of new articles cached, number of feeds successfully scraped vs failed, and
+    key headlines found. Report any feed access issues.
   agent: rss_cache_manager
 gather_threat_intelligence_data:
   description: Quick threat intelligence search for '{query_topic}'. Focus on the
-    most critical and recent threats only - top 2 vulnerabilities or threats. Prioritize
+    most critical and recent threats only - top five vulnerabilities or threats. Prioritize
     speed over comprehensiveness.
-  expected_output: Top 2 threat intelligence findings for '{query_topic}' including
+  expected_output: Top five threat intelligence findings for '{query_topic}' including
     any critical vulnerabilities or active threats. Include the full source URL for
     each finding. Concise format for fast processing.
   agent: threat_intelligence_analyst
@@ -42,35 +44,56 @@ rss_cache_search:
   - update_rss_cache
 final_intelligence_synthesis_report:
   output_file: reports/intel_report.md
-  description: "**ADAPTIVE INTELLIGENCE FUSION** - Synthesize cybersecurity intelligence
-    about '{query_topic}' based on user preferences. Include RSS data analysis ONLY
-    if {use_rss_cache} is enabled. Combine available sources: news analysis, threat
-    intelligence, and optionally RSS cache data. Generate comprehensive report adapted
-    to selected data sources."
+  description: "**ADAPTIVE INTELLIGENCE FUSION** - The Intelligence Report Synthesizer
+    agent is responsible for collecting, reviewing, and consolidating the findings
+    produced by all upstream agents involved in the analysis. This agent does not
+    perform new research. Its role is to evaluate the outputs of the other agents,
+    resolve inconsistencies, identify key themes and signals, and produce a coherent,
+    well-structured intelligence report on '{query_topic}'. The agent ensures that
+    conclusions are grounded in evidence, that important facts are highlighted, and
+    that all claims are supported by verifiable sources. The final output should be
+    suitable for decision-makers who need a clear, accurate summary of the current
+    situation. Include RSS data analysis ONLY if {use_rss_cache} is enabled."
   expected_output: "**ADAPTIVE INTELLIGENCE SYNTHESIS REPORT** about '{query_topic}'
     in professional markdown format:\n\n## \U0001F3AF Executive Summary\n- Direct
-    answer to user query about '{query_topic}'\n- **Data Sources Used**: News: ✅ |
-    Threat Intel: ✅ | RSS Cache: {use_rss_cache}\n- **Risk Assessment**: Critical/High/Medium/Low
-    \n- Top 3 key security findings with impact analysis\n\n## \U0001F4CA Multi-Source
-    Intelligence Analysis\n- **News Intelligence**: Latest developments and industry
-    impact\n- **Threat Intelligence**: Active threats, vulnerabilities, attack patterns\n-
-    **RSS Cache Intelligence**: (Only if enabled) Historical trends and cached articles
-    \ \n- **Correlation Analysis**: Cross-source pattern identification\n\n## \U0001F6E1️
-    Threat Landscape Assessment\n- Current threat severity for '{query_topic}'\n-
-    Active exploitation campaigns \n- Geographic and sector-specific risks\n- MITRE
-    ATT&CK framework mapping (when applicable)\n\n## \U0001F50D Technical Intelligence
-    Summary  \n- CVE details and CVSS scores (if applicable)\n- Indicators of Compromise
-    (IOCs)\n- Attack vector analysis\n- Defensive gap analysis\n\n## \U0001F4CB Strategic
+    answer to user query about '{query_topic}'\n- **Top 5 Data Sources Used**:\n  - **News**: List the top 5 news sources actually
+    referenced (e.g. BleepingComputer, SecurityWeek, etc.)\n  - **Threat Intel**: List
+    the top 5 threat intelligence sources actually referenced (e.g. CISA, NVD, Unit 42,
+    etc.)\n  - **RSS Feeds** ({use_rss_cache}): If enabled, list the top 5 RSS feeds that
+    produced relevant results\n- **Risk Assessment**: Critical/High/Medium/Low
+    \n- Top 3 key security findings with impact analysis\n\n---\n\n## \U0001F4F0 News
+    Intelligence\n> *Curated by the **Cybersecurity News Analyst** agent, which performed
+    live web searches across major news outlets and security publications to find the
+    most recent and relevant articles about '{query_topic}'.*\n\n- Latest developments
+    and breaking news\n- Industry impact analysis\n- Key article summaries with source
+    links\n\n## \U0001F6E1\uFE0F Threat Intelligence\n> *Curated by the **Threat
+    Intelligence Analyst** agent, which queried threat databases, vulnerability trackers,
+    and security advisories to identify active threats and vulnerabilities related to
+    '{query_topic}'.*\n\n- Active threats and vulnerabilities\n- Attack patterns and
+    TTPs observed\n- CVE details and CVSS scores (if applicable)\n- Indicators of
+    Compromise (IOCs)\n\n## \U0001F4E1 RSS Feed Intelligence\n> *Curated by the **RSS
+    Cache Manager** and **Local Cache Search** agents. The RSS Cache Manager scraped
+    and cached articles from 15 cybersecurity RSS feeds (KrebsOnSecurity, DarkReading,
+    SecurityWeek, etc.). The Local Cache Search agent then filtered and ranked cached
+    articles for relevance to '{query_topic}'. Only included if RSS is {use_rss_cache}.*
+    \n\n- Historical trends from cached feeds\n- Relevant cached articles and headlines
+    \n- Cross-feed pattern analysis\n\n## \U0001F4CA Correlation Analysis\n> *Performed
+    by the **Intelligence Report Synthesizer** agent, which cross-referenced findings
+    from all upstream agents to identify patterns, corroborate threats, and assess
+    overall risk.*\n\n- Cross-source pattern identification\n- Current threat severity
+    for '{query_topic}'\n- Active exploitation campaigns\n- Geographic and sector-specific
+    risks\n- MITRE ATT&CK framework mapping (when applicable)\n\n## \U0001F4CB Strategic
     Recommendations\n1. **Immediate Actions** (0-24 hours)\n2. **Short-term Mitigation**
-    (1-7 days) \n3. **Long-term Strategy** (30+ days)\n4. **Monitoring & Detection**
+    (1-7 days)\n3. **Long-term Strategy** (30+ days)\n4. **Monitoring & Detection**
     improvements\n5. **Stakeholder Communications** requirements\n\n## \U0001F4DA
     Intelligence Sources & Confidence Assessment\n- For EACH source, list: name,
     publication date, confidence level, and a clickable markdown link using the exact
     format: \U0001F4E8 [Would you like to learn more?](SOURCE_URL) where SOURCE_URL is
     the full URL of the article or report. Every source MUST have its URL included as
-    a clickable link.\n- Source reliability assessment \n- Data source configuration
-    used\n- Intelligence gaps identified\n\nThis report represents the definitive
-    intelligence product configured per user preferences."
+    a clickable link.\n- Source reliability assessment\n- Data source configuration
+    used\n- Intelligence gaps identified\n\n---\n\n*This report was generated by the
+    ATLAS multi-agent system. Each section was curated by specialized AI agents as
+    described above, then synthesized into this unified intelligence product.*"
   agent: intelligence_report_synthesizer
   context:
   - smart_cybersecurity_news_analysis
