@@ -1,10 +1,12 @@
 from crewai import LLM
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
-from crewai_tools import (
-	SerperDevTool,
-	ScrapeWebsiteTool,
-	FileReadTool
+from crewai_tools import FileReadTool
+from atlas.tools.resilient_tools import (
+    ResilientSerperTool,
+    ResilientScrapeTool,
+    ResilientRedditTool,
+    ResilientBlueskyTool,
 )
 
 @CrewBase
@@ -19,7 +21,7 @@ class AtlasCrew:
         # returns an Agent, and CrewAI would not automatically discover or manage it.
         return Agent(
             config=self.agents_config["cybersecurity_news_analyst"],
-            tools=[SerperDevTool(n_results=2)],  # Reduced from 3
+            tools=[ResilientSerperTool(n_results=2)],
             reasoning=False,
             max_reasoning_attempts=None,
             inject_date=True,
@@ -33,10 +35,28 @@ class AtlasCrew:
             ),
         )
     @agent
+    def social_media_analyst(self) -> Agent:
+        return Agent(
+            config=self.agents_config["social_media_analyst"],
+            tools=[ResilientRedditTool(), ResilientBlueskyTool()],
+            reasoning=False,
+            max_reasoning_attempts=None,
+            inject_date=True,
+            allow_delegation=False,
+            max_iter=5,
+            max_rpm=None,
+            max_execution_time=120,
+            llm=LLM(
+                model="openai/gpt-4o-mini",
+                temperature=0.7,
+            ),
+        )
+
+    @agent
     def threat_intelligence_analyst(self) -> Agent:
         return Agent(
             config=self.agents_config["threat_intelligence_analyst"],
-            tools=[SerperDevTool(n_results=2)],  # Reduced from 3
+            tools=[ResilientSerperTool(n_results=2)],
             reasoning=False,
             max_reasoning_attempts=None,
             inject_date=True,
@@ -54,7 +74,7 @@ class AtlasCrew:
     def rss_cache_manager(self) -> Agent:
         return Agent(
             config=self.agents_config["rss_cache_manager"],
-            tools=[ScrapeWebsiteTool()],
+            tools=[ResilientScrapeTool()],
             reasoning=False,
             max_reasoning_attempts=None,
             inject_date=True,
@@ -124,6 +144,13 @@ class AtlasCrew:
 
         )
     
+    @task
+    def social_media_analysis(self) -> Task:
+        return Task(
+            config=self.tasks_config["social_media_analysis"],
+            markdown=False,
+        )
+
     @task
     def update_rss_cache(self) -> Task:
         return Task(

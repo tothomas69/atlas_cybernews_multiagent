@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tree:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: ATLAS threat intelligence system\n\nMulti-agent cybersecurity threat intelligence system powered by crewAI.\nIncludes five specialized AI agents for news analysis, threat intelligence\ngathering, RSS cache management, and report synthesis.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "WebSearch",
+      "Bash(.venv/bin/python:*)",
+      "Bash(python:*)",
+      "Bash(.venv/bin/pip install:*)",
+      "Bash(.venv/bin/atlas-tui:*)",
+      "Bash(grep:*)",
+      "Bash(/Users/tothomas/Library/CloudStorage/OneDrive-WildOlives/DevOps/atlas/.venv/bin/python:*)",
+      "Bash(git commit:*)",
+      "Bash(/Users/tothomas/Library/CloudStorage/OneDrive-WildOlives/DevOps/atlas/.venv/bin/pip list:*)",
+      "Bash(python3:*)",
+      "Bash(streamlit run:*)",
+      "Bash(pkill:*)",
+      "Bash(find:*)",
+      "Bash(ls:*)",
+      "Bash(kill:*)",
+      "Bash(sips:*)",
+      "Bash(uv sync:*)",
+      "Bash(uv run python:*)",
+      "Bash(git stash:*)",
+      "Bash(git checkout:*)"
+    ]
+  }
+}

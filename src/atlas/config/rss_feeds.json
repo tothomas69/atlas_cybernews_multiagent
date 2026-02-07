@@ -1,13 +1,14 @@
 {
-  "version": "1.0",
-  "last_updated": "2024-12-19",
-  "description": "Atlas Cybersecurity Intelligence RSS Feed Configuration",
+  "version": "2.0",
+  "last_updated": "2026-02-06",
+  "description": "Atlas Multi-Category Intelligence RSS Feed Configuration",
   "feeds": [
     {
       "id": "krebs_security",
       "name": "Krebs on Security",
       "url": "https://krebsonsecurity.com/feed/",
       "category": "general_security",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Brian Krebs - Independent cybersecurity journalist"
@@ -17,6 +18,7 @@
       "name": "Dark Reading",
       "url": "https://www.darkreading.com/rss.xml",
       "category": "enterprise_security",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Enterprise cybersecurity news and analysis"
@@ -26,6 +28,7 @@
       "name": "SecurityWeek",
       "url": "https://www.securityweek.com/rss.xml",
       "category": "security_news",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Cybersecurity news for information security professionals"
@@ -35,6 +38,7 @@
       "name": "Threatpost",
       "url": "https://threatpost.com/feed/",
       "category": "threat_intelligence",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Independent news site dedicated to cybersecurity threats"
@@ -44,6 +48,7 @@
       "name": "CISA Cybersecurity Alerts",
       "url": "https://www.cisa.gov/uscert/ncas/alerts.xml",
       "category": "government_alerts",
+      "domain": "cybersecurity",
       "priority": "critical",
       "active": true,
       "description": "US-CERT cybersecurity alerts from CISA"
@@ -53,6 +58,7 @@
       "name": "SANS NewsBites",
       "url": "https://www.sans.org/rss-feeds/",
       "category": "training_news",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "SANS Institute security training and news"
@@ -62,6 +68,7 @@
       "name": "Microsoft Security Blog",
       "url": "https://www.microsoft.com/security/blog/feed/",
       "category": "vendor_security",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Microsoft's security blog and threat intelligence"
@@ -71,6 +78,7 @@
       "name": "Google Security Blog",
       "url": "https://security.googleblog.com/feeds/posts/default",
       "category": "vendor_security",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Google's security research and updates"
@@ -80,6 +88,7 @@
       "name": "Schneier on Security",
       "url": "https://www.schneier.com/feed/",
       "category": "analysis_commentary",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Bruce Schneier's security analysis and commentary"
@@ -89,6 +98,7 @@
       "name": "Ars Technica - Security",
       "url": "https://arstechnica.com/security/feed/",
       "category": "tech_security",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Ars Technica security news and analysis"
@@ -98,6 +108,7 @@
       "name": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/feed/",
       "category": "malware_analysis",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Computer security news and malware analysis"
@@ -107,6 +118,7 @@
       "name": "CyberScoop",
       "url": "https://cyberscoop.com/feed/",
       "category": "cyber_policy",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Cybersecurity news with focus on policy and government"
@@ -116,6 +128,7 @@
       "name": "The Hacker News",
       "url": "https://feeds.feedburner.com/TheHackersNews",
       "category": "breaking_news",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Breaking cybersecurity news and updates"
@@ -125,6 +138,7 @@
       "name": "Infosecurity Magazine",
       "url": "https://www.infosecurity-magazine.com/rss/news/",
       "category": "industry_news",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Information security industry news and insights"
@@ -134,6 +148,7 @@
       "name": "National Vulnerability Database",
       "url": "https://nvd.nist.gov/feeds/xml/cve/2.0/nvdcve-2.0-recent.xml",
       "category": "vulnerabilities",
+      "domain": "cybersecurity",
       "priority": "critical",
       "active": true,
       "description": "NIST National Vulnerability Database recent CVEs"
@@ -143,6 +158,7 @@
       "name": "UK National Cyber Security Centre",
       "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
       "category": "government_alerts",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "UK NCSC cybersecurity guidance and alerts"
@@ -152,6 +168,7 @@
       "name": "SANS Internet Storm Center",
       "url": "https://isc.sans.edu/rssfeed_full.xml",
       "category": "threat_intelligence",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "SANS ISC daily threat analysis and handler diaries"
@@ -161,6 +178,7 @@
       "name": "Wired Security",
       "url": "https://www.wired.com/feed/security/rss",
       "category": "tech_security",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Wired magazine security coverage"
@@ -170,6 +188,7 @@
       "name": "ZDNet Security",
       "url": "https://www.zdnet.com/topic/security/rss.xml",
       "category": "tech_security",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "ZDNet security news and analysis"
@@ -179,6 +198,7 @@
       "name": "CSO Online",
       "url": "https://www.csoonline.com/feed/",
       "category": "enterprise_security",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Security news for chief security officers"
@@ -188,6 +208,7 @@
       "name": "SC Magazine",
       "url": "https://www.scmagazine.com/feed",
       "category": "industry_news",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Cybersecurity news and product reviews"
@@ -197,6 +218,7 @@
       "name": "Help Net Security",
       "url": "https://www.helpnetsecurity.com/feed/",
       "category": "security_news",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Daily security news and expert insights"
@@ -206,6 +228,7 @@
       "name": "The Record by Recorded Future",
       "url": "https://therecord.media/feed",
       "category": "threat_intelligence",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Cybersecurity news from Recorded Future"
@@ -215,6 +238,7 @@
       "name": "CrowdStrike Blog",
       "url": "https://www.crowdstrike.com/blog/feed/",
       "category": "vendor_security",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "CrowdStrike threat research and intelligence"
@@ -224,6 +248,7 @@
       "name": "Cisco Talos",
       "url": "https://blog.talosintelligence.com/feeds/posts/default",
       "category": "threat_intelligence",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Cisco Talos threat intelligence and research"
@@ -233,6 +258,7 @@
       "name": "Sophos News",
       "url": "https://news.sophos.com/en-us/feed/",
       "category": "vendor_security",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Sophos security news and threat research"
@@ -242,6 +268,7 @@
       "name": "WeLiveSecurity (ESET)",
       "url": "https://www.welivesecurity.com/en/rss/feed/",
       "category": "threat_intelligence",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "ESET security research and malware analysis"
@@ -251,6 +278,7 @@
       "name": "Securelist (Kaspersky)",
       "url": "https://securelist.com/feed/",
       "category": "threat_intelligence",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Kaspersky threat research and APT reports"
@@ -260,6 +288,7 @@
       "name": "Proofpoint Blog",
       "url": "https://www.proofpoint.com/us/blog/rss.xml",
       "category": "vendor_security",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Proofpoint threat research and email security"
@@ -269,6 +298,7 @@
       "name": "Graham Cluley",
       "url": "https://grahamcluley.com/feed/",
       "category": "analysis_commentary",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Security analyst commentary and news"
@@ -278,6 +308,7 @@
       "name": "Troy Hunt",
       "url": "https://www.troyhunt.com/rss/",
       "category": "analysis_commentary",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Have I Been Pwned creator, security researcher"
@@ -287,6 +318,7 @@
       "name": "Packet Storm Security",
       "url": "https://rss.packetstormsecurity.com/",
       "category": "vulnerabilities",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "Security tools, exploits, and advisories"
@@ -296,6 +328,7 @@
       "name": "Exploit Database",
       "url": "https://www.exploit-db.com/rss.xml",
       "category": "vulnerabilities",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
       "description": "Public exploits and vulnerability database"
@@ -305,6 +338,7 @@
       "name": "ENISA (EU Agency)",
       "url": "https://www.enisa.europa.eu/publications/RSS",
       "category": "government_alerts",
+      "domain": "cybersecurity",
       "priority": "medium",
       "active": true,
       "description": "EU cybersecurity agency publications"
@@ -314,9 +348,130 @@
       "name": "Palo Alto Networks \u2013 Unit 42 (via Research Center RSS)",
       "url": "https://www.paloaltonetworks.com/blog/rss",
       "category": "threat_intelligence",
+      "domain": "cybersecurity",
       "priority": "high",
       "active": true,
-      "description": "Palo Alto Networks Unit 42 threat research and incident response reports, filtered from the Palo Alto Networks Research Center RSS feed"
+      "description": "Palo Alto Networks Unit 42 threat research and incident response reports"
+    },
+    {
+      "id": "ars_technica",
+      "name": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "category": "tech_news",
+      "domain": "technology",
+      "priority": "high",
+      "active": false,
+      "description": "Technology news and analysis"
+    },
+    {
+      "id": "techcrunch",
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/feed/",
+      "category": "tech_news",
+      "domain": "technology",
+      "priority": "high",
+      "active": false,
+      "description": "Startup and technology news"
+    },
+    {
+      "id": "the_verge",
+      "name": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "category": "tech_news",
+      "domain": "technology",
+      "priority": "high",
+      "active": false,
+      "description": "Technology, science, art, and culture"
+    },
+    {
+      "id": "wired_tech",
+      "name": "Wired",
+      "url": "https://www.wired.com/feed/rss",
+      "category": "tech_news",
+      "domain": "technology",
+      "priority": "medium",
+      "active": false,
+      "description": "Technology and culture reporting"
+    },
+    {
+      "id": "hacker_news",
+      "name": "Hacker News",
+      "url": "https://hnrss.org/frontpage",
+      "category": "tech_community",
+      "domain": "technology",
+      "priority": "high",
+      "active": false,
+      "description": "Y Combinator's Hacker News front page"
+    },
+    {
+      "id": "mit_tech_review",
+      "name": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/feed/",
+      "category": "tech_research",
+      "domain": "technology",
+      "priority": "high",
+      "active": false,
+      "description": "Emerging technology analysis from MIT"
+    },
+    {
+      "id": "reuters_business",
+      "name": "Reuters Business",
+      "url": "https://www.reutersagency.com/feed/?best-topics=business-finance",
+      "category": "finance_news",
+      "domain": "finance",
+      "priority": "high",
+      "active": false,
+      "description": "Reuters business and financial news"
+    },
+    {
+      "id": "bloomberg_markets",
+      "name": "Bloomberg Markets",
+      "url": "https://feeds.bloomberg.com/markets/news.rss",
+      "category": "finance_markets",
+      "domain": "finance",
+      "priority": "high",
+      "active": false,
+      "description": "Bloomberg financial markets coverage"
+    },
+    {
+      "id": "ft_news",
+      "name": "Financial Times",
+      "url": "https://www.ft.com/?format=rss",
+      "category": "finance_news",
+      "domain": "finance",
+      "priority": "high",
+      "active": false,
+      "description": "Financial Times global business news"
+    },
+    {
+      "id": "marketwatch",
+      "name": "MarketWatch",
+      "url": "https://feeds.marketwatch.com/marketwatch/topstories/",
+      "category": "finance_markets",
+      "domain": "finance",
+      "priority": "medium",
+      "active": false,
+      "description": "MarketWatch financial news and market data"
+    },
+    {
+      "id": "cnbc_finance",
+      "name": "CNBC Finance",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147",
+      "category": "finance_news",
+      "domain": "finance",
+      "priority": "medium",
+      "active": false,
+      "description": "CNBC financial news and market coverage"
+    },
+    {
+      "id": "seeking_alpha",
+      "name": "Seeking Alpha",
+      "url": "https://seekingalpha.com/market_currents.xml",
+      "category": "finance_analysis",
+      "domain": "finance",
+      "priority": "medium",
+      "active": false,
+      "description": "Investment research and analysis"
     }
   ],
   "settings": {

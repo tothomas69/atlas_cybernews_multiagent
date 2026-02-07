@@ -7,6 +7,8 @@ requires-python = ">=3.10,<3.15"
 dependencies = [
     "crewai[litellm,tools]==1.8.1",
     "streamlit>=1.45.0",
+    "praw>=7.8.1",
+    "atproto>=0.0.55",
 ]
 
 [project.scripts]

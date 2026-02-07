@@ -1,19 +1,24 @@
 # ATLAS - Aggregated Threat Learning & Analysis System
 
-A multi-agent cybersecurity threat intelligence system powered by [crewAI](https://crewai.com). ATLAS leverages AI agents to gather, analyze, and synthesize threat intelligence from multiple sources including news feeds, threat databases, and RSS caches.
+A multi-agent threat intelligence system powered by [crewAI](https://crewai.com). ATLAS leverages six AI agents to gather, analyze, and synthesize intelligence from web searches, social media (Reddit & Bluesky), RSS feeds, and threat databases into comprehensive markdown reports.
 
 This project is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License. Commercial use is explicitly prohibited without prior written permission from the author.
+
 ## Features
 
-- **Cybersecurity News Analysis**: Real-time search and analysis of security news
+- **Multi-Category Analysis**: Supports cybersecurity (default), technology, and finance domains
+- **News Intelligence**: Real-time web search and analysis via SerperDev
+- **Social Media Intelligence**: Reddit and Bluesky monitoring for community discussions, expert opinions, and trending topics
 - **Threat Intelligence Gathering**: CVE analysis, threat actor profiling, IOC correlation
-- **RSS Cache Management**: Local caching of cybersecurity feeds with 60-day retention
-- **Intelligence Synthesis**: Comprehensive reports combining multiple intelligence sources
-- **Textual TUI**: Interactive terminal interface for easy operation
+- **RSS Cache Management**: Local caching of 47 feeds (35 cyber, 6 tech, 6 finance) with 60-day retention
+- **Query Classification**: Automatic query type detection (CVE lookup, threat actor, breaking news, trend analysis, general)
+- **Conversation History**: Session-based context from prior analyses enriches follow-up queries
+- **Intelligence Synthesis**: Comprehensive reports combining all intelligence sources
+- **Streamlit Dashboard**: Interactive web UI with category selector, feed management, and real-time progress tracking
 
 ## Installation
 
-Ensure you have Python >=3.10 <3.14 installed. This project uses [UV](https://docs.astral.sh/uv/) for dependency management.
+Ensure you have Python >=3.10, <3.15 installed. This project uses [UV](https://docs.astral.sh/uv/) for dependency management.
 
 ```bash
 pip install uv
@@ -36,8 +41,18 @@ crewai install
 Add your API keys to a `.env` file:
 
 ```
+# Required
 OPENAI_API_KEY=your_key_here
 SERPER_API_KEY=your_key_here
+
+# Optional — Reddit search (gracefully disabled if missing)
+REDDIT_CLIENT_ID=your_client_id
+REDDIT_CLIENT_SECRET=your_client_secret
+REDDIT_USER_AGENT=atlas/1.0
+
+# Optional — Bluesky search (gracefully disabled if missing)
+BLUESKY_HANDLE=your.handle.bsky.social
+BLUESKY_APP_PASSWORD=your_app_password
 ```
 
 ### Customizing Agents and Tasks
@@ -48,18 +63,18 @@ SERPER_API_KEY=your_key_here
 
 ## Running ATLAS
 
-### Textual TUI (Recommended)
+### Streamlit Dashboard (Recommended)
 
-Launch the interactive terminal interface:
+Launch the interactive web dashboard:
 
 ```bash
 atlas-tui
 ```
 
-Or:
+Or directly:
 
 ```bash
-uv run python -m atlas.main tui
+streamlit run src/atlas/tui.py
 ```
 
 ### Command Line
@@ -91,13 +106,14 @@ uv run test <iterations> <model_name>
 
 ## Architecture
 
-ATLAS consists of five specialized AI agents:
+ATLAS uses a sequential pipeline of six specialized AI agents (all powered by `gpt-4o-mini` via LiteLLM):
 
-1. **Cybersecurity News Analyst** - Searches and analyzes security news
-2. **Threat Intelligence Analyst** - Gathers threat data from public sources
-3. **RSS Cache Manager** - Maintains local feed cache with retention policies
-4. **Local Cache Search Agent** - Performs fast searches on cached content
-5. **Intelligence Report Synthesizer** - Produces comprehensive threat reports
+1. **News Analyst** — Searches and analyzes news via web search (SerperDev)
+2. **Social Media Analyst** — Monitors Reddit communities and Bluesky feeds for discussions, expert opinions, and trending topics
+3. **Threat Intelligence Analyst** — Gathers threat data from public sources and databases
+4. **RSS Cache Manager** — Scrapes and caches articles from category-specific RSS feeds (60-day retention)
+5. **Local Cache Search Agent** — Performs fast keyword search and relevance scoring on cached content
+6. **Intelligence Report Synthesizer** — Fuses all upstream agent outputs into a comprehensive markdown report
 
 ## Support
 

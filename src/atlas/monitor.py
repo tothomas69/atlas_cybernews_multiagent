@@ -14,8 +14,9 @@ PTR_POLL_SECS = float(os.environ.get("ATLAS_PTR_POLL", "0.5"))
 
 TASK_LABELS = {
     "smart_cybersecurity_news_analysis": "Live news scan",
+    "social_media_analysis": "Social media sweep",
     "update_rss_cache": "Refreshing RSS cache",
-    "gather_threat_intelligence_data": "Threat intel sweep",
+    "gather_threat_intelligence_data": "Intelligence sweep",
     "rss_cache_search": "Searching saved feeds",
     "final_intelligence_synthesis_report": "Writing final report",
 }
@@ -27,6 +28,7 @@ RE_BLOCK_TOOL_START   = re.compile(r"\bTool Execution Started\b")
 RE_BLOCK_AGENT_FINAL  = re.compile(r"\bAgent Final Answer\b")
 RE_BLOCK_TASK_DONE    = re.compile(r"\bTask Completed\b")
 RE_BLOCK_CREW_DONE    = re.compile(r"\bCrew Execution Completed\b")
+RE_ERROR              = re.compile(r"\[ERROR]|Traceback \(most recent call last\)", re.IGNORECASE)
 
 RE_ID    = re.compile(r"^\s*ID:\s*([0-9a-fA-F-]{16,})\s*$")
 RE_NAME  = re.compile(r"^\s*Name:\s*([A-Za-z0-9_\-]+)\s*$")
@@ -205,6 +207,11 @@ def main():
                 task = m.group(1)
                 emit("success", f"Step complete: {human_task(task)}. Handing results to the next stage.")
                 pending = None
+            continue
+
+        # Detect errors in log output
+        if RE_ERROR.search(line):
+            emit("warning", f"Issue detected in crew log: {line[:200]}")
             continue
 
 if __name__ == "__main__":
