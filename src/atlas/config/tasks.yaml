@@ -34,9 +34,11 @@ update_rss_cache:
     summaries, and dates relevant to {query_topic}.\n\n**Feed URLs to scrape:**\n{rss_feed_urls}\n\n
     Store structured data with 60-day retention policy. If a feed fails to load,
     note the failure and continue to the next feed."
-  expected_output: Confirmation of RSS cache update for {query_topic} with summary
-    of new articles cached, number of feeds successfully scraped vs failed, and
-    key headlines found. Report any feed access issues.
+  expected_output: "**Keep output concise — maximum 15 bullet points.**
+    A short confirmation of RSS cache update for {query_topic}: number of feeds
+    scraped vs failed, total new articles cached, and up to 10 key headlines
+    (title + source only, no full text). Report any feed access issues in a
+    single summary line. Do NOT include full article content or lengthy summaries."
   agent: rss_cache_manager
 gather_threat_intelligence_data:
   description: Quick {category} intelligence search for '{query_topic}'. Focus on the
@@ -47,8 +49,6 @@ gather_threat_intelligence_data:
     clickable markdown link using exactly this format: [Would you like to learn more?](SOURCE_URL).
     Concise format for fast processing."
   agent: threat_intelligence_analyst
-  context:
-  - update_rss_cache
 rss_cache_search:
   description: "**CONDITIONAL RSS SEARCH** - Only execute if RSS is enabled via {use_rss_cache}.
     Search local RSS cache for {category} content related to '{query_topic}'. If

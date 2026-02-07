@@ -88,7 +88,7 @@ def main():
     last_ptr_check = 0.0
 
     while True:
-        # Poll pointer file to discover/switch to current run log
+        # Poll 5pointer file to discover/switch to current run log
         now = time.time()
         if now - last_ptr_check >= PTR_POLL_SECS:
             last_ptr_check = now

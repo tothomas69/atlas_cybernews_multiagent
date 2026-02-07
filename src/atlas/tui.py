@@ -185,7 +185,7 @@ def main():
         feed_names = [f["name"] for f in domain_feeds]
 
         with st.expander(f"RSS Feed Settings ({len(domain_feeds)} {selected_category_label} feeds)", expanded=False):
-            use_rss = st.toggle("Enable RSS Feed Analysis", value=False)
+            use_rss = st.toggle("Enable RSS Feed Analysis", value=True)
 
             if use_rss:
                 selected_feeds = st.multiselect(
